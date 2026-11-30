@@ -1,6 +1,7 @@
 # Active M5 project session
 
-Last consolidated: 2026-11-21. This checkpoint supersedes earlier session history.
+Latest device state: 2026-11-30 factory restoration COMPLETE, user confirmed live camera.
+See docs/FACTORY_RESTORE.md and the final checkpoint below. Older assistant state is historical.
 
 ## Exact user instructions
 
@@ -92,3 +93,25 @@ Legacy deploy_private.ps1 resets settings/IAM to unconfiguredprivate staging. Do
 verify_private.py also describes old IAM-only staging; use verify_device.py now.
 CleanPythonvenv work/relay-venv; IDFpython ~/.espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe.
 IDF CMake regenerates absolute local m5gfx path in dependencies.lock; normalize to third_party/m5gfx after build.
+
+## New active request — 2026-11-30
+
+Exact user instruction: תחזיר את ה M5 למצב דיפולט שבו יש לו גם מצלמה
+This replaces further custom-assistant development: restore official CoreS3 factory UserDemo with camera.
+Known device identity on COM5 verified against existing CoreS3 before backup. Do not touch COM7/COM8
+(other connected equipment). Complete fresh private16MBbackup before changing flash.
+Current official M5Burner catalogue: CoreS3 UserDemo, M5Stack, v0.12(2026-06-04),
+https://m5burner-cdn.m5stack.com/firmware/814dba58deaf2918cc19b8088e3f602f.bin .
+Downloaded7138816bytes, SHA256b85af8bd116897ee71e00b5111b8b5643754f18990fcf322bd15638f98a6c5ea.
+Boot/app embeddedSHA256and partitiontable verified. Complete merged image at0x0, factoryapp0x10000;
+this is different from the custom app-only0x1a0000 image. Camera/GC0308 present.
+Factory restoration not yet flashed; fresh backup in progress in private original outputs, four4MBparts.
+Prior user feedback DID confirm the custom Hebrew status badge and physical touch interruption; do not
+ask them to repeat those historical checks. Preserve custom source/artifact/backups for rollback.
+
+Factory restoration outcome — 2026-11-30: complete. Fresh private full16MBbackup SHA256
+e091b965d2e6fca55ef08d593cb84d39c6914912f19d0162682614f169b46d92 verified before erase.
+Official UserDemo v0.12 mergedimage flashed0x0 with keep mode/frequency/size; hardware hash verified.
+CoreS3/PSRAM/touch booted; user answered כן to factorymenu + Camera live image confirmation.
+The custom assistant is no longer installed. Do not arm update_notice, resume assistant modifications,
+or ask old assistant physical checks unless the user requests returning to it. Cloud services untouched.
